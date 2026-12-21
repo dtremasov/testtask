@@ -1,17 +1,17 @@
 {extends file="layout.tpl"}
 
-{block name="title"}{$category.name}{/block}
+{block name="title"}{$category->name}{/block}
 
 {block name="content"}
     <section class="section">
-        <h1 class="page-title">{$category.name}</h1>
-        <p class="page-description">{$category.description}</p>
+        <h1 class="page-title">{$category->name}</h1>
+        <p class="page-description">{$category->description}</p>
 
         {if $articles}
             <nav class="sort" aria-label="Сортировка">
                 Сортировать:
-                <a class="sort__link{if $sort === 'date'} sort__link--active{/if}" href="/category/{$category.id}?sort=date">по дате</a>
-                <a class="sort__link{if $sort === 'views'} sort__link--active{/if}" href="/category/{$category.id}?sort=views">по просмотрам</a>
+                <a class="sort__link{if $sort === 'date'} sort__link--active{/if}" href="/category/{$category->id}?sort=date">по дате</a>
+                <a class="sort__link{if $sort === 'views'} sort__link--active{/if}" href="/category/{$category->id}?sort=views">по просмотрам</a>
             </nav>
 
             <div class="cards">
@@ -29,7 +29,7 @@
                     {if $number === $paginator->page}
                         <span class="pagination__item pagination__item--active" aria-current="page">{$number}</span>
                     {else}
-                        <a class="pagination__item" href="/category/{$category.id}?sort={$sort}&amp;page={$number}">{$number}</a>
+                        <a class="pagination__item" href="/category/{$category->id}?sort={$sort}&amp;page={$number}">{$number}</a>
                     {/if}
                 {/for}
             </nav>

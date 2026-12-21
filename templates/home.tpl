@@ -6,11 +6,11 @@
     {foreach $categories as $category}
         <section class="section">
             <div class="section__header">
-                <h2 class="section__title">{$category.name}</h2>
-                <a class="link" href="/category/{$category.id}">Все статьи</a>
+                <h2 class="section__title">{$category->name}</h2>
+                <a class="link" href="/category/{$category->id}">Все статьи</a>
             </div>
             <div class="cards">
-                {foreach $articlesByCategory[$category.id] as $article}
+                {foreach $articlesByCategory[$category->id] as $article}
                     {include file="partials/article-card.tpl" article=$article}
                 {/foreach}
             </div>

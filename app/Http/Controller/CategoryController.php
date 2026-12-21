@@ -31,11 +31,12 @@ final class CategoryController
 
         $page = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 1;
         $paginator = new Paginator($this->articles->countByCategory($id), self::ARTICLES_PER_PAGE, $page);
-        $articles = $this->articles->fetchByCategory($id, $sort, $paginator->perPage, $paginator->offset());
 
         if (!$paginator->pageExists()) {
             throw new NotFoundException("Страница списка не найдена: $page");
         }
+
+        $articles = $this->articles->fetchByCategory($id, $sort, $paginator->perPage, $paginator->offset());
 
         return $this->view->render('category.tpl', [
             'category' => $category,

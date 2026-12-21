@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Database\Repositories;
 
 use App\Database\Repositories\Enums\ArticleSort;
+use App\Entity\Article;
+use DateTimeImmutable;
 use PDO;
 
 final class ArticleRepository
@@ -13,14 +15,19 @@ final class ArticleRepository
     {
     }
 
-    public function fetchById(int $id): ?array
+    public function fetchById(int $id): ?Article
     {
         $statement = $this->db->prepare('SELECT id, image, title, description, content, views, published_at FROM articles WHERE id = :id');
         $statement->execute(['id' => $id]);
 
-        return $statement->fetch() ?: null;
+        $row = $statement->fetch();
+
+        return $row ? $this->hydrate($row) : null;
     }
 
+    /**
+     * @return array<int, list<Article>> статьи, сгруппированные по id категории
+     */
     public function fetchLatestByCategories(int $limit): array
     {
         $statement = $this->db->prepare(
@@ -46,9 +53,18 @@ final class ArticleRepository
         );
         $statement->execute(['limit' => $limit]);
 
-        return $statement->fetchAll(PDO::FETCH_GROUP);
+        $articles = [];
+
+        foreach ($statement as $row) {
+            $articles[$row['category_id']][] = $this->hydrate($row);
+        }
+
+        return $articles;
     }
 
+    /**
+     * @return list<Article>
+     */
     public function fetchByCategory(int $categoryId, ArticleSort $sort, int $limit, int $offset): array
     {
         $statement = $this->db->prepare(
@@ -61,7 +77,7 @@ final class ArticleRepository
         );
         $statement->execute(['category_id' => $categoryId, 'limit' => $limit, 'offset' => $offset]);
 
-        return $statement->fetchAll();
+        return array_map($this->hydrate(...), $statement->fetchAll());
     }
 
     public function countByCategory(int $categoryId): int
@@ -72,6 +88,9 @@ final class ArticleRepository
         return (int) $statement->fetchColumn();
     }
 
+    /**
+     * @return list<Article>
+     */
     public function fetchSimilar(int $articleId, int $limit): array
     {
         $statement = $this->db->prepare(
@@ -87,12 +106,25 @@ final class ArticleRepository
         );
         $statement->execute(['article_id' => $articleId, 'current_id' => $articleId, 'limit' => $limit]);
 
-        return $statement->fetchAll();
+        return array_map($this->hydrate(...), $statement->fetchAll());
     }
 
     public function incrementViews(int $id): void
     {
         $statement = $this->db->prepare('UPDATE articles SET views = views + 1 WHERE id = :id');
         $statement->execute(['id' => $id]);
+    }
+
+    private function hydrate(array $row): Article
+    {
+        return new Article(
+            id: $row['id'],
+            image: $row['image'],
+            title: $row['title'],
+            description: $row['description'],
+            views: $row['views'],
+            publishedAt: new DateTimeImmutable($row['published_at']),
+            content: $row['content'] ?? null,
+        );
     }
 }
