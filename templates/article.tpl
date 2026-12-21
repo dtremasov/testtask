@@ -9,9 +9,11 @@
             <time datetime="{$article.published_at|date_format:'Y-m-d'}">{$article.published_at|date_format:'d.m.Y'}</time>
             · Просмотров: {$article.views}
         </p>
-        {if $category}
+        {if $categories}
             <p class="article__categories">
-                <a class="link" href="/category/{$category.id}">{$category.name}</a>
+                {foreach $categories as $category}
+                    <a class="link" href="/category/{$category.id}">{$category.name}</a>{if !$category@last}, {/if}
+                {/foreach}
             </p>
         {/if}
         <img class="article__image" src="/images/{$article.image}" alt="" width="640" height="400">

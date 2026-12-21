@@ -27,12 +27,12 @@ final class ArticleController
         $article = $this->articles->fetchById($id)
             ?? throw new NotFoundException("Статья не найдена: $id");
 
-        $category = $this->categories->fetchByArticle($id);
+        $categories = $this->categories->fetchByArticle($id);
         $similarArticles = $this->articles->fetchSimilar($id, self::SIMILAR_COUNT);
 
         return $this->view->render('article.tpl', [
             'article' => $article,
-            'category' => $category,
+            'categories' => $categories,
             'similarArticles' => $similarArticles,
         ]);
     }
