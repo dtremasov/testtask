@@ -3,11 +3,15 @@
 declare(strict_types=1);
 
 use Core\Container;
+use Core\Database\Database;
 use Core\Http\Exceptions\NotFoundException;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $container = new Container();
+
+$container = new Container();
+$container->set(PDO::class, Database::connect());
 
 /** @var \Core\Http\Router $router */
 $router = require dirname(__DIR__) . '/app/Http/web.php';
