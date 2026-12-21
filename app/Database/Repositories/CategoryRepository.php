@@ -46,10 +46,11 @@ final class CategoryRepository
              FROM categories
              JOIN article_category ON article_category.category_id = categories.id
              WHERE article_category.article_id = :article_id
-             ORDER BY categories.name'
+             ORDER BY categories.name
+             LIMIT 1'
         );
         $statement->execute(['article_id' => $articleId]);
 
-        return $statement->fetchAll();
+        return $statement->fetch();
     }
 }

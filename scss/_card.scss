@@ -1,0 +1,51 @@
+@use 'variables' as *;
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+    &__image {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: $radius;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 10px 0;
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: $color-title;
+
+        a:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__meta {
+        margin-top: 10px;
+        font-size: 12px;
+        color: $color-muted;
+    }
+
+    &__description {
+        // Ссылка «Читать далее» прижимается к низу карточки
+        flex: 1;
+        margin: 12px 0 16px;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}

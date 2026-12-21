@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Стили для экранов уже заданной ширины: @include below(mobile) { ... }
+@mixin below($breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+// Ссылка с подчёркиванием, как «Continue Reading» в макете
+@mixin underlined-link($color) {
+    color: $color;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 0.7;
+    }
+}

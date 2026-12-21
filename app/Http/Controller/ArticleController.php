@@ -7,6 +7,7 @@ namespace App\Http\Controller;
 use App\Database\Repositories\ArticleRepository;
 use App\Database\Repositories\CategoryRepository;
 use Core\Http\Exceptions\NotFoundException;
+use Core\View\View;
 
 final class ArticleController
 {
@@ -15,6 +16,7 @@ final class ArticleController
     public function __construct(
         private readonly CategoryRepository $categories,
         private readonly ArticleRepository $articles,
+        private readonly View $view,
     ) {
     }
 
@@ -28,7 +30,10 @@ final class ArticleController
         $category = $this->categories->fetchByArticle($id);
         $similarArticles = $this->articles->fetchSimilar($id, self::SIMILAR_COUNT);
 
-        var_dump($article, $category, $similarArticles);
-        die();
+        return $this->view->render('article.tpl', [
+            'article' => $article,
+            'category' => $category,
+            'similarArticles' => $similarArticles,
+        ]);
     }
 }

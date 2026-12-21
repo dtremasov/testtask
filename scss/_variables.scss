@@ -1,0 +1,20 @@
+// Цвета и размеры из макета
+$color-primary: #2d5566;
+$color-title: #4c4a8c;
+$color-text: #6f7378;
+$color-muted: #9a9ea3;
+$color-heading: #1f2326;
+$color-border: #e6e8ea;
+$color-white: #fff;
+
+$font-family: 'Work Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+$container-width: 1140px;
+$content-width: 920px;
+$gap: 24px;
+$radius: 6px;
+
+$breakpoints: (
+    tablet: 900px,
+    mobile: 600px,
+);

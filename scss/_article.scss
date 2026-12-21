@@ -1,0 +1,40 @@
+@use 'variables' as *;
+
+.article {
+    max-width: 720px;
+    margin: 0 auto 80px;
+
+    &__meta {
+        margin-top: 12px;
+        font-size: 13px;
+        color: $color-muted;
+    }
+
+    &__categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    &__image {
+        width: 100%;
+        margin-top: 28px;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: $radius;
+    }
+
+    &__description {
+        margin-top: 28px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: $color-heading;
+    }
+
+    &__content {
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}

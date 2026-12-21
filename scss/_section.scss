@@ -1,0 +1,58 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.section {
+    & + & {
+        margin-top: 80px;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+    }
+
+    &__title {
+        font-size: 15px;
+        font-weight: 500;
+        color: $color-heading;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    // Заголовок блока без собственной шапки, например «Похожие статьи»
+    &__title:not(.section__header &) {
+        margin-bottom: 16px;
+    }
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: $color-heading;
+
+    @include below(mobile) {
+        font-size: 26px;
+    }
+}
+
+.page-description {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px $gap;
+
+    @include below(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include below(mobile) {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,48 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+    width: 100%;
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $gap;
+}
+
+.header {
+    // В макете шапка и подвал занимают ширину контейнера, а не всего экрана
+    .container {
+        padding: 14px $gap;
+        background: $color-primary;
+    }
+
+    &__logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: $color-white;
+    }
+}
+
+.main {
+    max-width: $content-width + 2 * $gap;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.footer {
+    .container {
+        padding: 80px $gap;
+        background: $color-primary;
+    }
+
+    &__copyright {
+        font-size: 13px;
+        color: $color-white;
+        text-align: center;
+    }
+}
+
+.link {
+    @include underlined-link($color-primary);
+    font-size: 13px;
+    font-weight: 500;
+}

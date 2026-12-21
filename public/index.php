@@ -20,4 +20,5 @@ try {
     echo $router->dispatch($_SERVER['REQUEST_URI'], $container);
 } catch (NotFoundException) {
     http_response_code(404);
+    echo $container->get(View::class)->render('404.tpl');
 }
