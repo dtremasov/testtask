@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+use Core\Container;
+use Core\Http\Exceptions\NotFoundException;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$container = new Container();
+
+/** @var \Core\Http\Router $router */
+$router = require dirname(__DIR__) . '/app/Http/web.php';
+
+try {
+    echo $router->dispatch($_SERVER['REQUEST_URI'], $container);
+} catch (NotFoundException) {
+    http_response_code(404);
+}
