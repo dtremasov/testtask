@@ -17,6 +17,7 @@
 cp .env.example .env
 docker compose up -d --build --wait
 docker compose exec php composer install
+docker compose exec php php bin/seed.php
 ```
 
 Сайт откроется на http://localhost:8081. Порт задаётся в `.env` (`APP_PORT`).
