@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Core\Container;
 use Core\Database\Database;
 use Core\Http\Exceptions\NotFoundException;
+use Core\View\View;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
