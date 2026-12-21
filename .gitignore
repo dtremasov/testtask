@@ -1,0 +1,7 @@
+/vendor/
+# Собирается из scss/ контейнером sass
+/public/css/
+/.env
+.DS_Store
+.idea/
+.vscode/
